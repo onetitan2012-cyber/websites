@@ -31,11 +31,11 @@ def heading(n,title,extra=''):return f'<div class="section-heading"><div><span c
 def section(title,content,id=''):return f'<section class="case-section"'+(f' id="{id}"' if id else '')+f'><h2>{title}</h2><div>{content}</div></section>'
 def story(title,text):return f'<article><h3>{title}</h3><p>{text}</p></article>'
 
-def shell(title,desc,body,p='',library=False,legacy=False,social=None):
+def shell(title,desc,body,p='',library=False,legacy=False,social=None,extra_head=''):
     scripts=(f'<script src="{p}assets/showcase/library.js" defer></script>' if library else '')+(f'<script src="{p}assets/showcase/navigation.js" defer></script>' if legacy else '')
     socialbase=p if PREVIEW else PUBLIC_URL
     socialtag=f'<meta property="og:image" content="{socialbase}{quote(social,safe="/")}">' if social else ''
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101615"><title>{e(title)} · PONGHOOD</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{socialtag}<link rel="stylesheet" href="{p}assets/showcase/style.css">{scripts}</head><body>
+    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101615"><title>{e(title)} · PONGHOOD</title><meta name="description" content="{e(desc)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{socialtag}<link rel="stylesheet" href="{p}assets/showcase/style.css">{scripts}{extra_head}</head><body>
 <a class="skip" href="#main">跳到正文</a><div class="preview-line">本地预览 · 尚未发布</div><header class="site-header"><div class="wrap nav"><a class="brand" href="{p}index.html" aria-label="PONGHOOD 首页"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">PONGHOOD<span class="brand-sub">ONETITAN’S CREATIVE LAB</span></span></a><nav class="nav-links" aria-label="主导航"><a href="{p}index.html">首页</a><a href="{p}works.html">作品</a><a href="{p}reading.html">文章与研究</a><a href="{p}index.html#about">关于我</a></nav></div></header>{body}
 <footer class="wrap footer"><span>© 2026 ONETITAN / 张谦 · PONGHOOD</span><div class="footer-links"><a href="{p}works.html">作品</a><a href="{p}reading.html">文章与研究</a><a href="{p}collections/calligraphy.html">张毅书法</a><a href="{p}support.html">产品支持与隐私</a></div></footer></body></html>'''
 
@@ -55,13 +55,34 @@ def research_feature():
     return '<a class="research-feature" href="case-studies/last-boring-performance/"><img src="assets/showcase/images/last-boring-futures.jpg" alt="原演示中同样能力、不同目标的两种未来场景" width="800" height="450" loading="lazy" decoding="async"><div><span class="eyebrow">技术研究 · 张谦 × Codex</span><h2>当演示开始改写自己。</h2><p>一段提示词生成的互动演示，为什么让人印象深刻？我们从画面聊到设计，再测一测电脑为它付出了多少计算成本。</p><span class="research-read">阅读案例研究</span></div></a>'
 
 def homepage():
-    body=f'''<main id="main"><div class="wrap"><section class="hero compact-hero portfolio-hero"><div class="hero-copy"><div class="eyebrow">ONETITAN / 张谦 · 设计师，独立开发者</div><h1>我做设计，<br>也开发<em>游戏和 App</em>。</h1><p>从三维动作游戏、上架的记账 App，到视觉概念设计。<br>这里是我的作品，以及做它们的过程。</p><div class="actions">{button('#works','看我的作品')}{button('#about','认识我','text-link')}</div></div><figure class="hero-art"><a href="projects/fantasy-creatures.html" aria-label="查看幻想生物系列">{img('fantasy-orchid-birds.jpg','兰花的形态融入蜂鸟的羽翼，栖息在雨林枝头',cls='hero-shot',eager=True)}</a><figcaption class="shot-caption"><div><strong>给想象，一个可信的模样。</strong><span>幻想生物 · 动植物融合概念</span></div><a class="shot-arrow" href="projects/fantasy-creatures.html" aria-label="查看幻想生物作品">↗</a></figcaption></figure></section>
+    body=f'''<main id="main"><div class="wrap"><section class="hero portfolio-hero portrait-hero" aria-labelledby="portrait-title">
+<div class="hero-copy">
+<div class="film-byline"><span class="eyebrow">ONETITAN / 张谦 · 设计师，独立开发者</span><a class="text-link" href="#works">看我的作品 ↘</a></div>
+<h1 id="portrait-title">我做设计，<br>也开发<em>游戏和 App</em>。</h1>
+<p>我和 GPT 一起改画稿、搭场景，把想法做成能玩、能用的作品。</p>
+<div class="actions"><a class="button" href="#works">看我的作品 <span aria-hidden="true">↘</span></a></div>
+</div>
+<div id="portrait-film" role="region" aria-label="下一笔：两分钟认识我">
+<div class="film-screen">
+<video preload="none" playsinline controls tabindex="0" data-src="assets/next-stroke/next-stroke-public-720.mp4" aria-label="下一笔，两分钟创作短片，附中文字幕"></video>
+<button type="button" class="film-cover" aria-label="播放《下一笔》，两分钟认识我"><img src="assets/next-stroke/cover.webp" alt="" width="1104" height="621" fetchpriority="high"><span class="film-caption"><strong>下一笔</strong><span class="film-play-label">▶ 播放 · 2:00</span></span></button>
+<a class="film-report-picture" href="projects/sportsperformance.html#match-report" hidden aria-label="从分享图进入我的足球生涯项目页"><img data-src="assets/next-stroke/match-share-public.webp" alt="" width="1182" height="665"></a>
+</div>
+<div class="film-end" hidden><a href="projects/sportsperformance.html#match-report">看这张战报是怎么做出来的 ↗</a><button type="button">重播</button></div>
+<div class="film-notice" hidden><span role="status"></span><button type="button">重试</button></div>
+<ol class="film-shots" aria-label="从这四个镜头跳看">
+<li><button type="button" class="film-shot" data-start="16"><time datetime="PT16S">0:16</time><span>一张画，为什么要改稿？</span></button></li>
+<li><button type="button" class="film-shot" data-start="50"><time datetime="PT50S">0:50</time><span>换个机位，能看见什么？</span></button></li>
+<li><button type="button" class="film-shot" data-start="67"><time datetime="PT67S">1:07</time><span>设定图的扇子，怎么进游戏？</span></button></li>
+<li><button type="button" class="film-shot" data-start="95"><time datetime="PT95S">1:35</time><span>踢完一场球，能留下什么？</span></button></li>
+</ol></div></section>
 <section id="works" class="section featured-section">{heading('01 / SELECTED WORKS','先看这三组作品。')}<div class="works-grid">{''.join(featured(s) for s in SLUGS[:3])}</div></section>
 <section id="now" class="section football-feature">{heading('02 / IN PROGRESS','最近在做')}<article class="football-preview"><figure><a href="projects/sportsperformance.html#match-report" aria-label="查看我的足球生涯完整战报">{img('football-match-report.png','我的足球生涯横版战报：跑动热图、心率强度与比赛高光')}</a><figcaption>开发中版本 · 真机战报</figcaption></figure><div class="football-preview-copy"><span class="badge">开发中 · 内测</span><h3>我的足球生涯</h3><p class="football-tagline">踢完一场球，<br>留下一张自己的比赛回顾。</p><p>我正在开发一款足球运动 App，把场上的记录、跑动热图和高光时刻整理成可以回看、分享的战报。</p><p class="football-role">我负责产品设计、iPhone 与 Apple Watch 开发，以及运动数据的呈现。</p>{button('projects/sportsperformance.html','看战报与制作过程','card-link')}</div></article></section>
 <section class="section more-section">{heading('03 / MORE TO EXPLORE','还有一些不同的尝试。',button('works.html','浏览全部作品','text-link'))}<div class="notes"><a class="note" href="works.html#spatial"><span>互动空间</span><h3>把城市、园林和建筑，<br>做成可以逛的地方。</h3><p>牛津、西湖、圆厅别墅等作品 ↗</p></a><a class="note" href="works.html#game"><span>游戏与互动</span><h3>几分钟就能上手，<br>也能玩出点意思。</h3><p>兽星球场、诗人三缺一与小游戏 ↗</p></a><a class="note" href="works.html#app"><span>独立 App</span><h3>生活里的小麻烦，<br>试着用自己的工具解决。</h3><p>记账、物品定位与个人记录 ↗</p></a></div></section>
 <section id="notes" class="section">{heading('04 / READING','做东西，也写点东西。',button('reading.html','文章与研究','text-link'))}{research_feature()}<div class="notes"><a class="note" href="collections/technology.html"><span>产品体验</span><h3>一副智能眼镜，<br>戴久了才知道的事。</h3><p>日常使用、比较与产品观察 ↗</p></a><a class="note" href="collections/vr.html"><span>VR 研究</span><h3>走进虚拟世界，<br>什么决定了体验好不好？</h3><p>沉浸感、舒适度与交互 ↗</p></a><a class="note" href="collections/game-design.html"><span>游戏与设计</span><h3>喜欢一个作品之后，<br>再想想它为什么成立。</h3><p>游戏评论与设计思考 ↗</p></a></div></section></div>
-<section id="about" class="about"><div class="wrap about-inner"><div><span class="eyebrow">ABOUT ME</span><h2>你好，我是张谦。<br>也叫 ONETITAN。</h2><p>我学过工业设计和游戏设计，也长期做智能硬件与产品研发。现在，我把这些经验用在自己的游戏、App 和视觉作品里。PONGHOOD 是放这些作品的地方，也记录我一路做下来的想法。</p><a class="text-link" href="alumni-interview-zhangqian.html">读一篇关于我的采访 ↗</a></div><div class="about-detail"><h3>有具体的想法，欢迎一起聊聊。</h3><p>可以聊产品、游戏、视觉设计，<br>也欢迎讨论项目合作、分享和讲座。</p><a class="contact-link" href="mailto:onetitan@hotmail.com">onetitan@hotmail.com ↗</a><p class="about-more"><a href="qian-skills-showcase.html">更多背景与经历 ↗</a></p></div></div></section></main>'''
-    return shell('张谦 ONETITAN · 设计、游戏与 App','我做设计，也开发游戏和 App。欢迎看看我的作品。',body,legacy=True,social='assets/showcase/images/fantasy-orchid-birds.jpg')
+<section id="about" class="about"><div class="wrap about-inner"><div><span class="eyebrow">ABOUT ME</span><h2>你好，我是张谦。<br>也叫 ONETITAN。</h2><p>我学过工业设计和游戏设计，也长期做智能硬件与产品研发。现在，我把这些经验用在自己的游戏、App 和视觉作品里。PONGHOOD 是放这些作品的地方，也记录我一路做下来的想法。</p><a class="text-link" href="#portrait-film">看我的创作短片《下一笔》 ↑</a>　<a class="text-link" href="alumni-interview-zhangqian.html">读一篇关于我的采访 ↗</a></div><div class="about-detail"><h3>有具体的想法，欢迎一起聊聊。</h3><p>可以聊产品、游戏、视觉设计，<br>也欢迎讨论项目合作、分享和讲座。</p><a class="contact-link" href="mailto:onetitan@hotmail.com">onetitan@hotmail.com ↗</a><p class="about-more"><a href="qian-skills-showcase.html">更多背景与经历 ↗</a></p></div></div></section></main>'''
+    return shell('张谦 ONETITAN · 设计、游戏与 App','我做设计，也开发游戏和 App。欢迎看看我的作品。',body,legacy=True,social='assets/next-stroke/cover.webp',
+                 extra_head='<link rel="stylesheet" href="assets/next-stroke/film.css"><script defer src="assets/next-stroke/film.js"></script>')
 
 def act_content():
     gallery='<div class="gallery">'+''.join(f'<figure><a href="../assets/showcase/images/{f}">{img(f,a,"../")}</a><figcaption>{a} · 实机画面</figcaption></figure>' for f,a in [('act-desert.jpg','荒沙孤杨'),('act-roof.jpg','檐脊对月'),('act-water.jpg','雾岭浅滩')])+'</div>'
