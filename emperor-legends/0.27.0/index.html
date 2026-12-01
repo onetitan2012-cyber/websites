@@ -26,7 +26,7 @@
   <script type="module">
     if (location.protocol !== 'file:') {
       try {
-        await import('./game.mjs?v=journey2');
+        await import('./game.mjs?v=reading3');
       } catch (error) {
         console.error(error);
         document.getElementById('game-shell').hidden = true;
@@ -112,7 +112,6 @@
               <button id="hint" type="button" class="text-button">提示</button>
             </div>
           </div>
-          <button id="log" type="button" class="text-button log">回看对白</button>
         </section>
       </div>
       <p id="save-notice" role="status" hidden></p>

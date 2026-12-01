@@ -25,7 +25,6 @@ body[data-layout=new][data-chapter=one]:has(#scene[data-world=pottery]):not(:has
 #save-notice {margin:8px 4px;color:var(--secondary);font-size:.8rem}
 #journey-sheet .checkpoint-bar {margin:0 0 4px;padding:0;background:transparent;border:0;font-size:.82rem}
 .reading-actions {display:flex;align-items:center;gap:4px;white-space:nowrap}
-.reading-shell .reading-actions #log {align-self:center;margin:0;min-height:36px;padding:4px 8px;color:var(--secondary);font-size:.85rem}
 #journey-toggle {border:1px solid #7b907947;background:#223028;color:#dfd7c3;border-radius:18px;min-height:36px;padding:4px 13px;font-size:.85rem}
 #journey-sheet {width:min(430px,calc(100% - 28px));border:1px solid #70846f62;border-radius:16px;background:#1b2823}
 #journey-sheet h2 {font:500 1.6rem var(--serif);margin:0 0 18px}
@@ -51,7 +50,6 @@ body[data-layout=new][data-chapter=one]:has(#scene[data-world=pottery]):not(:has
 .title-start {min-height:44px;border-radius:30px;border:1px solid #c4a87c;background:#d8b988;color:#222b23;padding:8px 25px}
 @media(max-width:650px) {
   #game-shell.reading-shell .chapter {min-height:58px;column-gap:6px}
-  .reading-shell .reading-actions #log {min-height:44px;padding-inline:4px}
   #journey-toggle {min-height:44px;background:transparent;border-color:transparent;padding-inline:6px}
   #title-screen {background-size:auto 74%;background-position:51% top}
   .title-copy {bottom:clamp(28px,7svh,80px)}

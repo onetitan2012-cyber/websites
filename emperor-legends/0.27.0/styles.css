@@ -68,11 +68,9 @@ h1 { font-size: clamp(2.5rem, 5.1vw, 4.12rem); letter-spacing: .06em; margin-top
 .choice { text-align: left; }
 .choice strong, .choice small { display: block; }
 .choice small { color: var(--secondary); font-size: .89rem; margin-top: 3px; }
-.log { align-self: flex-start; padding-left: 0; margin-top: 17px; }
 [data-phase="game"] .panel { min-height: 0; padding: clamp(13px, 1.7vw, 23px); }
 [data-phase="game"] .panel-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; }
 [data-phase="game"] .panel h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
-[data-phase="game"] .log { margin-top: 0; }
 .stats { display: flex; gap: 8px; margin: 0 auto; }
 .stat { flex: 1; display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #45534a; border-radius: 5px; font-size: .84rem; color: var(--secondary); background: #14211e; white-space: nowrap; }
 .stat strong { margin-left: auto; color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums; }

@@ -45,7 +45,7 @@ import {letterPages, qinPage, firstEcho, letterMemory, reportHistory, archiveHis
 import { buildLegend } from './legend.mjs';
 import { openCheckpointStore } from './checkpoint.mjs?v=journey2';
 import { mountStoryReading, mountComparison, addPortrait } from './layout-compare.mjs?v=mobile-reading1';
-import { mountReadingHeader, openTitleScreen } from './reading-header.mjs?v=journey2';
+import { mountReadingHeader, openTitleScreen } from './reading-header.mjs?v=reading3';
 import { mountCourtyard } from './courtyard.mjs';
 
 const $ = id => document.getElementById(id);
@@ -234,7 +234,6 @@ function setPhase(next, kicker, title) {
   content.hidden = next === 'game';
   $('play').hidden = next !== 'game';
   stageDisplay.hidden = !['game', 'lost', 'ending'].includes(next) || act === 'crown' && next === 'ending';
-  $('log').hidden = next === 'game';
   $('restart-campaign').hidden = !checkpointStore || next !== 'complete';
   document.querySelectorAll('.route-strip span').forEach(item => {
     if (item.dataset.act === act) item.setAttribute('aria-current', 'step');
@@ -3765,14 +3764,6 @@ function showHistory() {
 }
 
 $('history').addEventListener('click', showHistory);
-$('log').addEventListener('click', () => {
-  showNotes('回看对白', logs.map(entry => {
-    const row = tag('p', '');
-    row.append(tag('strong', '', entry.speaker + '　'), document.createTextNode(entry.line));
-    if (entry.action) row.append(tag('span', 'action', '（' + entry.action + '）'));
-    return row;
-  }));
-});
 $('restart-campaign').addEventListener('click', restartCampaign);
 $('checkpoint-bar').hidden = !checkpointStore && !chuSampleStore && !canalStore && !letterStore && !crownStore && !floodStore;
 mountReadingHeader({sample: preview !== null, canJump: () => campaignStore.replayUnlocked, recent: () => {

@@ -42,10 +42,7 @@ export function mountReadingHeader({sample, recent, canJump}) {
   const actions = document.createElement('nav');
   actions.className = 'reading-actions';
   actions.setAttribute('aria-label','阅读工具');
-  const log = byId('log');
-  log.setAttribute('aria-haspopup','dialog');
-  log.setAttribute('aria-controls','notes');
-  actions.append(log, trigger);
+  actions.append(trigger);
   chapter.append(actions);
   trigger.addEventListener('click', () => {
     tools.hidden = !canJump();
@@ -74,14 +71,11 @@ export function mountReadingHeader({sample, recent, canJump}) {
     panel.showModal();
   });
   // Return focus to the reading header when the nested history sheet closes.
-  let notesReturn = trigger;
-  log.addEventListener('click', () => { notesReturn = log; });
   byId('history').addEventListener('click', () => {
-    notesReturn = trigger;
     panel.close();
   }, {capture:true});
   byId('notes').addEventListener('close', () => {
-    if (document.activeElement === document.body) notesReturn.focus({preventScroll:true});
+    if (document.activeElement === document.body) trigger.focus({preventScroll:true});
   });
   comparison?.addEventListener('click', event => {
     if (event.target.closest('[data-version]')) panel.close();
