@@ -54,6 +54,19 @@ def featured(slug):
 def research_feature():
     return '<a class="research-feature" href="case-studies/last-boring-performance/"><img src="assets/showcase/images/last-boring-futures.jpg" alt="原演示中同样能力、不同目标的两种未来场景" width="800" height="450" loading="lazy" decoding="async"><div><span class="eyebrow">技术研究 · 张谦 × Codex</span><h2>当演示开始改写自己。</h2><p>一段提示词生成的互动演示，为什么让人印象深刻？我们从画面聊到设计，再测一测电脑为它付出了多少计算成本。</p><span class="research-read">阅读案例研究</span></div></a>'
 
+def emperor_feature(prefix='', clip=False):
+    url = prefix+'emperor-legends/'
+    image_path = url+'feature-media/'+('shelter-wide.jpg' if clip else 'pottery.jpg')
+    title = '灯下藏身' if clip else '帝王传说 · 始皇篇'
+    desc = '看两手消除怎样移开木箱，让窗缝里的灯光暗下来。' if clip else '从邯郸到咸阳，用三消解谜，也替史书里的人作一次选择。'
+    label = '看无声实机片段' if clip else '进入始皇篇专题'
+    target = url+'#shelter' if clip else url
+    return f'<a class="research-feature" href="{target}"><img src="{image_path}" alt="" loading="lazy" decoding="async"><div><span class="eyebrow">历史剧情解谜 · 0.27.0 公开试玩</span><h2>{title}</h2><p>{desc}</p><span class="research-read">{label} ↗</span></div></a>'
+
+def emperor_project():
+    body = '<main id="main" class="wrap compact-case"><header class="art-intro case-intro"><div class="breadcrumb"><a href="../works.html">作品</a> / 游戏</div><h1>帝王传说 · 始皇篇</h1><p>史书留白处，有你这一手。</p><p>你第一次见到政时，他还住在邯郸。沿着十二章与终章，你会帮母子藏身，也会在咸阳听到小吏第一次传下皇帝的诏令。</p><div class="case-actions">'+button('../emperor-legends/','进入始皇篇专题')+button('../emperor-legends/0.27.0/','从邯郸开始试玩','text-link')+'</div></header>'+emperor_feature('../',clip=True)+'</main>'
+    return shell('帝王传说 · 始皇篇','从邯郸到咸阳的历史剧情三消游戏。看实机片段，进入 0.27.0 公开试玩。',body,'../',social='emperor-legends/feature-media/pottery.jpg')
+
 def homepage():
     body=f'''<main id="main"><div class="wrap"><section class="hero portfolio-hero portrait-hero" aria-labelledby="portrait-title">
 <div class="hero-copy">
@@ -77,7 +90,7 @@ def homepage():
 <li><button type="button" class="film-shot" data-start="95"><time datetime="PT95S">1:35</time><span>踢完一场球，能留下什么？</span></button></li>
 </ol></div></section>
 <section id="works" class="section featured-section">{heading('01 / SELECTED WORKS','先看这三组作品。')}<div class="works-grid">{''.join(featured(s) for s in SLUGS[:3])}</div></section>
-<section id="now" class="section football-feature">{heading('02 / IN PROGRESS','最近在做')}<article class="football-preview"><figure><a href="projects/sportsperformance.html#match-report" aria-label="查看我的足球生涯完整战报">{img('football-match-report.png','我的足球生涯横版战报：跑动热图、心率强度与比赛高光')}</a><figcaption>开发中版本 · 真机战报</figcaption></figure><div class="football-preview-copy"><span class="badge">开发中 · 内测</span><h3>我的足球生涯</h3><p class="football-tagline">踢完一场球，<br>留下一张自己的比赛回顾。</p><p>我正在开发一款足球运动 App，把场上的记录、跑动热图和高光时刻整理成可以回看、分享的战报。</p><p class="football-role">我负责产品设计、iPhone 与 Apple Watch 开发，以及运动数据的呈现。</p>{button('projects/sportsperformance.html','看战报与制作过程','card-link')}</div></article></section>
+<section id="now" class="section football-feature">{heading('02 / IN PROGRESS','最近在做')}<article class="football-preview"><figure><a href="projects/sportsperformance.html#match-report" aria-label="查看我的足球生涯完整战报">{img('football-match-report.png','我的足球生涯横版战报：跑动热图、心率强度与比赛高光')}</a><figcaption>开发中版本 · 真机战报</figcaption></figure><div class="football-preview-copy"><span class="badge">开发中 · 内测</span><h3>我的足球生涯</h3><p class="football-tagline">踢完一场球，<br>留下一张自己的比赛回顾。</p><p>我正在开发一款足球运动 App，把场上的记录、跑动热图和高光时刻整理成可以回看、分享的战报。</p><p class="football-role">我负责产品设计、iPhone 与 Apple Watch 开发，以及运动数据的呈现。</p>{button('projects/sportsperformance.html','看战报与制作过程','card-link')}</div></article>{emperor_feature()}</section>
 <section class="section more-section">{heading('03 / MORE TO EXPLORE','还有一些不同的尝试。',button('works.html','浏览全部作品','text-link'))}<div class="notes"><a class="note" href="works.html#spatial"><span>互动空间</span><h3>把城市、园林和建筑，<br>做成可以逛的地方。</h3><p>牛津、西湖、圆厅别墅等作品 ↗</p></a><a class="note" href="works.html#game"><span>游戏与互动</span><h3>几分钟就能上手，<br>也能玩出点意思。</h3><p>兽星球场、诗人三缺一与小游戏 ↗</p></a><a class="note" href="works.html#app"><span>独立 App</span><h3>生活里的小麻烦，<br>试着用自己的工具解决。</h3><p>记账、物品定位与个人记录 ↗</p></a></div></section>
 <section id="notes" class="section">{heading('04 / READING','做东西，也写点东西。',button('reading.html','文章与研究','text-link'))}{research_feature()}<div class="notes"><a class="note" href="collections/technology.html"><span>产品体验</span><h3>一副智能眼镜，<br>戴久了才知道的事。</h3><p>日常使用、比较与产品观察 ↗</p></a><a class="note" href="collections/vr.html"><span>VR 研究</span><h3>走进虚拟世界，<br>什么决定了体验好不好？</h3><p>沉浸感、舒适度与交互 ↗</p></a><a class="note" href="collections/game-design.html"><span>游戏与设计</span><h3>喜欢一个作品之后，<br>再想想它为什么成立。</h3><p>游戏评论与设计思考 ↗</p></a></div></section></div>
 <section id="about" class="about"><div class="wrap about-inner"><div><span class="eyebrow">ABOUT ME</span><h2>你好，我是张谦。<br>也叫 ONETITAN。</h2><p>我学过工业设计和游戏设计，也长期做智能硬件与产品研发。现在，我把这些经验用在自己的游戏、App 和视觉作品里。PONGHOOD 是放这些作品的地方，也记录我一路做下来的想法。</p><a class="text-link" href="#portrait-film">看我的创作短片《下一笔》 ↑</a>　<a class="text-link" href="alumni-interview-zhangqian.html">读一篇关于我的采访 ↗</a></div><div class="about-detail"><h3>有具体的想法，欢迎一起聊聊。</h3><p>可以聊产品、游戏、视觉设计，<br>也欢迎讨论项目合作、分享和讲座。</p><a class="contact-link" href="mailto:onetitan@hotmail.com">onetitan@hotmail.com ↗</a><p class="about-more"><a href="qian-skills-showcase.html">更多背景与经历 ↗</a></p></div></div></section></main>'''
@@ -208,7 +221,7 @@ def support():
     body='<main id="main" class="wrap">'+listing_intro('PRODUCT HELP','产品支持与隐私','使用中遇到问题，或想了解数据如何保存，可以在这里找到对应说明。')+f'<ul class="support-links">{links}</ul></main>'
     return shell('产品支持与隐私','查阅各产品的使用支持及隐私说明。',body)
 def main():
-    pages={'index.html':homepage(),'works.html':works(),'reading.html':reading(),'archive.html':archive(),'support.html':support()}
+    pages={'projects/emperor-legends.html':emperor_project(),'index.html':homepage(),'works.html':works(),'reading.html':reading(),'archive.html':archive(),'support.html':support()}
     pages.update({f'projects/{s}.html':project(s) for s in SLUGS});pages.update({f'collections/{s}.html':collection(s) for s in CAT['collections']})
     for name,html in pages.items():
         if not PREVIEW:

@@ -43,9 +43,9 @@ import { playMarket, playReturnedTablet, ferryLetter, ZHAO_HISTORY } from './zha
 import { fieldApproach, fieldAfterPlanting, canalInquiry, readingEcho, fieldLater, keepsakeLines, streetReply, canalHistory } from './canal.mjs';
 import {letterPages, qinPage, firstEcho, letterMemory, reportHistory, archiveHistory} from './letters.mjs';
 import { buildLegend } from './legend.mjs';
-import { openCheckpointStore } from './checkpoint.mjs';
+import { openCheckpointStore } from './checkpoint.mjs?v=journey2';
 import { mountStoryReading, mountComparison, addPortrait } from './layout-compare.mjs?v=mobile-reading1';
-import { mountReadingHeader, openTitleScreen } from './reading-header.mjs?v=bronze1';
+import { mountReadingHeader, openTitleScreen } from './reading-header.mjs?v=journey2';
 import { mountCourtyard } from './courtyard.mjs';
 
 const $ = id => document.getElementById(id);
@@ -53,7 +53,8 @@ const preview = new URLSearchParams(location.search).get('preview');
 const compareSample = ['layout-birth', 'layout-board', 'layout-orders', 'layout-emperor'].includes(preview);
 const reading = mountStoryReading();
 const compare = compareSample ? mountComparison(preview.slice(7), reading) : null;
-const checkpointStore = preview === null ? openCheckpointStore(() => window.localStorage) : null;
+const campaignStore = openCheckpointStore(() => window.localStorage);
+const checkpointStore = preview === null ? campaignStore : null;
 const chuSampleStore = preview === 'chu' ? openCheckpointStore(() => window.localStorage, true) : null;
 const canalStore = preview === 'canal' ? openCheckpointStore(() => window.localStorage, 'canal') : null;
 const letterStore = preview === 'letters' ? openCheckpointStore(() => window.localStorage, 'letters') : null;
@@ -3774,7 +3775,7 @@ $('log').addEventListener('click', () => {
 });
 $('restart-campaign').addEventListener('click', restartCampaign);
 $('checkpoint-bar').hidden = !checkpointStore && !chuSampleStore && !canalStore && !letterStore && !crownStore && !floodStore;
-mountReadingHeader({sample: preview !== null, recent: () => {
+mountReadingHeader({sample: preview !== null, canJump: () => campaignStore.replayUnlocked, recent: () => {
   if (compare) return compare.recent;
   const number = $('chapter-number').textContent;
   const dates = ['公元前 259 年起', '母子归秦后', KING_DATE, CROWN_DATE, PETITION_DATE, HANDOVER_DATE,

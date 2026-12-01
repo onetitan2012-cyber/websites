@@ -1,6 +1,14 @@
 {
   "works": [
     {
+      "url": "projects/emperor-legends.html",
+      "title": "帝王传说 · 始皇篇",
+      "summary": "从邯郸旧院到咸阳议号，用三消推动剧情。进入始皇篇专题，观看实机或从第一章开始试玩。",
+      "category": "游戏",
+      "thumbnail": "emperor-legends/feature-media/pottery.jpg",
+      "thumbnail_alt": "邯郸陶坊前，少年政与丹隔着石子相望"
+    },
+    {
       "url": "projects/act-demo.html",
       "title": "三维动作游戏 Demo",
       "summary": "独立开发一款能真正打起来的游戏，把角色、动作、战斗和场景做到一起。",

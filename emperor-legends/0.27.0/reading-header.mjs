@@ -1,5 +1,5 @@
 // The reading header shares the live date and chapter labels with every scene.
-export function mountReadingHeader({sample, recent}) {
+export function mountReadingHeader({sample, recent, canJump}) {
   const byId = id => document.getElementById(id);
   const shell = byId('game-shell');
   const chapter = shell.querySelector('.chapter');
@@ -25,11 +25,12 @@ export function mountReadingHeader({sample, recent}) {
   }
   const comparison = shell.querySelector('.comparison-bar');
   const links = comparison || shell.querySelector('footer nav');
+  const tools = document.createElement('details');
   if (links) {
-    const tools = document.createElement('details');
     const title = document.createElement('summary');
     title.textContent = '试玩工具';
     tools.append(title, links);
+    tools.hidden = true;
     options.append(tools);
   }
   const trigger = document.createElement('button');
@@ -47,6 +48,7 @@ export function mountReadingHeader({sample, recent}) {
   actions.append(log, trigger);
   chapter.append(actions);
   trigger.addEventListener('click', () => {
+    tools.hidden = !canJump();
     const list = panel.querySelector('ol');
     list.replaceChildren();
     const current = byId('chapter-number').textContent;

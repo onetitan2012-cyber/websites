@@ -124,6 +124,7 @@ export function openCheckpointStore(getStorage, sample = false) {
   let storage;
   let raw = null;
   let initial = null;
+  let replay = null;
   let status = 'empty';
   try {
     storage = getStorage();
@@ -134,12 +135,18 @@ export function openCheckpointStore(getStorage, sample = false) {
   }
   if (raw !== null) {
     try {
-      const { version: savedVersion, ...value } = JSON.parse(raw);
-      if (savedVersion === version && accepts(value)) initial = value;
+      const { version: savedVersion, replay: savedReplay, ...value } = JSON.parse(raw);
+      if (savedVersion === version) {
+        if (accepts(value)) initial = value;
+        if (!sample && (initial || Object.keys(value).length === 0 && savedReplay === 'restarted')) {
+          if (savedReplay === 'restarted') replay = 'restarted';
+          else if (savedReplay === 'completed' || initial?.chapters.length === 13) replay = 'completed';
+        }
+      }
     } catch {
       // A malformed record can be replaced at the next actual chapter completion.
     }
-    status = initial ? 'ready' : 'invalid';
+    status = initial ? 'ready' : replay === 'restarted' ? 'empty' : 'invalid';
   }
 
   function replace(next) {
@@ -157,6 +164,7 @@ export function openCheckpointStore(getStorage, sample = false) {
 
   return {
     initial, status,
+    get replayUnlocked() { return replay === 'restarted'; },
     previous() {
       if (!storage || raw !== null) return null;
       try {
@@ -166,8 +174,17 @@ export function openCheckpointStore(getStorage, sample = false) {
     },
     save(value) {
       if (!accepts(value)) return 'invalid';
-      return replace(JSON.stringify({ version, ...value }));
+      const nextReplay = replay ?? (!sample && value.chapters.length === 13 ? 'completed' : null);
+      const result = replace(JSON.stringify({ version, ...value, ...(nextReplay && { replay: nextReplay }) }));
+      if (result === 'saved') replay = nextReplay;
+      return result;
     },
-    clear() { return replace(null); },
+    clear() {
+      if (!replay) return replace(null);
+      // Reset progress and unlock scene selection in one conflict-checked write.
+      const result = replace(JSON.stringify({ version, replay: 'restarted' }));
+      if (result === 'saved') replay = 'restarted';
+      return result;
+    },
   };
 }
