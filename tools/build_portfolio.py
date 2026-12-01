@@ -61,6 +61,8 @@ def emperor_feature(prefix='', clip=False):
     desc = '看两手消除怎样移开木箱，让窗缝里的灯光暗下来。' if clip else '从邯郸到咸阳，用三消解谜，也替史书里的人作一次选择。'
     label = '看无声实机片段' if clip else '进入始皇篇专题'
     target = url+'#shelter' if clip else url
+    if not clip:
+        return f'<a class="football-preview emperor-preview" href="{target}"><img src="{image_path}" alt="" width="1018" height="326" loading="lazy" decoding="async"><div class="football-preview-copy"><span class="eyebrow">历史剧情解谜 · 0.27.0 公开试玩</span><h3>{title}</h3><p>{desc}</p><span class="card-link">{label} <span aria-hidden="true">↗</span></span></div></a>'
     return f'<a class="research-feature" href="{target}"><img src="{image_path}" alt="" loading="lazy" decoding="async"><div><span class="eyebrow">历史剧情解谜 · 0.27.0 公开试玩</span><h2>{title}</h2><p>{desc}</p><span class="research-read">{label} ↗</span></div></a>'
 
 def emperor_project():

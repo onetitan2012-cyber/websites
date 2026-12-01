@@ -149,3 +149,16 @@
 /* Featured technical case study: editorial entry within the reading section. */
 .research-feature{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;text-decoration:none;color:inherit;padding:26px;border:1px solid var(--line);border-radius:14px;margin:24px 0 30px;background:#f5f7fa}.research-feature img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border-radius:8px}.research-feature h2{color:#172331;font-size:clamp(25px,2.7vw,36px);line-height:1.35;margin:12px 0}.research-feature p{font-size:16px;line-height:1.8;margin:0 0 18px;color:#52606e}.research-feature .eyebrow{font-size:12px;color:#475e74}.research-read{font-size:14px;font-weight:650;color:#2358da}.research-feature:hover{border-color:#7f96b5}.research-feature:focus-visible{outline:3px solid #2358da;outline-offset:4px}
 @media(max-width:680px){.research-feature{grid-template-columns:1fr;padding:18px;gap:22px}.research-feature h2{font-size:27px}.research-feature p{font-size:16px}}
+
+/* The two projects in the homepage's current-work section share a column grid. */
+.emperor-preview {
+  margin-top: clamp(28px, 4vw, 52px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.emperor-preview > img { border: 1px solid var(--line); }
+.emperor-preview .eyebrow { color: #c4ab7f; }
+.emperor-preview:hover .card-link { color: #e7cea0; border-color: currentColor; }
+.emperor-preview:focus-visible { outline: 2px solid #c4ab7f; outline-offset: 5px; }
