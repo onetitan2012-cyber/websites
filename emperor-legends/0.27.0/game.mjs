@@ -44,7 +44,7 @@ import { fieldApproach, fieldAfterPlanting, canalInquiry, readingEcho, fieldLate
 import {letterPages, qinPage, firstEcho, letterMemory, reportHistory, archiveHistory} from './letters.mjs';
 import { buildLegend } from './legend.mjs';
 import { openCheckpointStore } from './checkpoint.mjs?v=journey2';
-import { mountStoryReading, mountComparison, addPortrait } from './layout-compare.mjs?v=mobile-reading1';
+import { mountStoryReading, mountComparison, addPortrait } from './layout-compare.mjs?v=touchline1';
 import { mountReadingHeader, openTitleScreen } from './reading-header.mjs?v=reading3';
 import { mountCourtyard } from './courtyard.mjs';
 

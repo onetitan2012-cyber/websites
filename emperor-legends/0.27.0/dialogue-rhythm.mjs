@@ -6,6 +6,10 @@ export function createDialogueRhythm() {
   let finish;
   let completeNow;
   let lastScene;
+  let finishTouchLine;
+  const touchHintKey = 'emperor-legends:touch-line-hint';
+  let touchHintSeen = false;
+  try { touchHintSeen = localStorage.getItem(touchHintKey) === '1'; } catch { /* Session only. */ }
 
   // These labels persist between lines. Animate a replacement only if its words changed.
   for (const id of ['chapter-name','chapter-date','chapter-number','panel-kicker','panel-title','place','scene-note','desk-caption']) {
@@ -67,8 +71,25 @@ export function createDialogueRhythm() {
     }
   });
   window.addEventListener('blur', () => { consumedSpace = false; });
-  panel.addEventListener('click', event => {
-    if (!event.target.closest('button,a') && !window.getSelection()?.toString()) finish?.();
+  const layout = document.querySelector('.layout');
+  let tap;
+  layout.addEventListener('pointerdown', event => {
+    tap = event.pointerType === 'touch' && event.isPrimary
+      ? {x:event.clientX, y:event.clientY, time:event.timeStamp, line:finishTouchLine}
+      : null;
+  });
+  layout.addEventListener('pointercancel', () => { tap = null; });
+  layout.addEventListener('click', event => {
+    const start = tap;
+    tap = null;
+    if (event.defaultPrevented || document.querySelector('dialog[open]') ||
+        event.target.closest('button,a,input,select,textarea,label,summary,[role=button],#play,#desk-slips,.zhao-swipe') ||
+        window.getSelection()?.toString()) return;
+    if (start || event.pointerType === 'touch' || body.hasAttribute('data-touch-reading')) {
+      // Use the native click after release. Scrolling and contacts spanning two lines never confirm a line.
+      if (start?.line && start.line === finishTouchLine && event.timeStamp - start.time < 650 &&
+          Math.hypot(event.clientX - start.x, event.clientY - start.y) < 12) start.line();
+    } else if (panel.contains(event.target)) finish?.();
   });
 
   function reveal(entry, row, ready) {
@@ -109,7 +130,17 @@ export function createDialogueRhythm() {
     let timer;
     let index = 0;
     let partIndex = 0;
+    const teachTouch = !touchHintSeen && body.dataset.phase === 'prologue' && entry.beat === 'rest' &&
+      matchMedia('(any-pointer: coarse)').matches;
+    let hint;
+    function rememberHint() {
+      if (!teachTouch || touchHintSeen) return;
+      touchHintSeen = true;
+      try { localStorage.setItem(touchHintKey, '1'); } catch { /* Session only. */ }
+    }
     function showText() {
+      hint?.remove();
+      finishTouchLine = null;
       for (const animation of entrances) animation.cancel();
       for (const part of parts) {
         part.line.textContent = part.text;
@@ -138,6 +169,7 @@ export function createDialogueRhythm() {
     }
     finish = () => afterLine(true);
     function nextPart() {
+      finishTouchLine = null;
       partIndex++;
       index = 0;
       if (partIndex < parts.length) timer = setTimeout(introducePart, 480);
@@ -148,6 +180,13 @@ export function createDialogueRhythm() {
       const {letters, visible, rest} = parts[partIndex];
       const letter = letters[index++];
       visible.append(letter);
+      if (teachTouch && !touchHintSeen && index === 2) {
+        hint = document.createElement('small');
+        hint.className = 'touch-line-hint';
+        hint.textContent = '轻点空白处，可显示整句';
+        parts[partIndex].line.append(hint);
+        rememberHint();
+      }
       rest.textContent = letters.slice(index).join('');
       const pause = /[。！？!?…]/u.test(letter) ? 360 : /[，、；：,]/u.test(letter) ? 220 : 78;
       timer = setTimeout(index >= letters.length ? nextPart : tick, pause);
@@ -155,6 +194,14 @@ export function createDialogueRhythm() {
     function startPart() {
       body.dataset.reading = 'text';
       const part = parts[partIndex];
+      finishTouchLine = () => {
+        clearTimeout(timer);
+        rememberHint();
+        hint?.remove();
+        part.visible.textContent = part.text;
+        part.rest.textContent = '';
+        nextPart();
+      };
       if (part.spoken && part.letters.length) tick();
       else {
         part.visible.textContent = part.text;

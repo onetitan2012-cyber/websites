@@ -1,4 +1,4 @@
-import { createDialogueRhythm } from './dialogue-rhythm.mjs?v=mobile-reading1';
+import { createDialogueRhythm } from './dialogue-rhythm.mjs?v=touchline1';
 const samples = { birth: '第一章开场', board: '灯下藏身', orders: '第五章', emperor: '终章' };
 // Match each portrait to the figure used in that scene. Narration and documents keep their text treatment.
 const childCast = { '政':'boy', '丹':'danBoy', '冉伯':'ran', '赵氏':'mother' };
