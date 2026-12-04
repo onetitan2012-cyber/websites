@@ -3776,7 +3776,8 @@ mountReadingHeader({sample: preview !== null, canJump: () => campaignStore.repla
     .map(entry => ({when: dates[entry.chapter - 1], title: chapterLabel(entry.chapter) + '　' + entry.title,
       note: entry.choices.at(-1) || entry.consequence}));
 }});
-if ((preview === null && !checkpointStore.initial && !checkpointStore.previous()) || compare?.sample === 'birth') {
+const firstChapterStart = preview === null && !checkpointStore.initial && !checkpointStore.previous();
+if (firstChapterStart || compare?.sample === 'birth') {
   document.title = '帝王传说 · 始皇篇';
   await openTitleScreen();
 }
@@ -3800,6 +3801,7 @@ if (floodStore?.initial) {
   restoreCheckpoint(checkpointStore.initial);
 } else {
   start();
+  if (firstChapterStart) window.ponghoodAnalytics?.chapterOneStarted();
   if (floodStore) checkpointStatus(floodStore.status === 'unavailable' ? '本浏览器暂时无法保存进度' : '独立试玩 · 大梁街口至楚营', floodStore.status === 'unavailable');
   if (crownStore) checkpointStatus(crownStore.status === 'unavailable' ? '本浏览器暂时无法保存进度' : '冠礼之后 · 第四章至第五章独立试玩', crownStore.status === 'unavailable');
   if (chuSampleStore) checkpointStatus(chuSampleStore.status === 'unavailable' ? '本浏览器暂时无法保存试玩进度' : '独立试玩 · 从首车离营起分折保存', chuSampleStore.status === 'unavailable');
